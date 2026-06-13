@@ -1,0 +1,38 @@
+ip routing
+!
+interface Loopback0
+   ip address {{ router_id }}/32
+!
+{% if inventory_hostname == 'spine1' %}
+interface Ethernet1
+   no switchport
+   ip address 10.0.1.0/31
+   no shutdown
+!
+interface Ethernet2
+   no switchport
+   ip address 10.0.1.2/31
+   no shutdown
+!
+router bgp {{ bgp_asn }}
+   router-id {{ router_id }}
+   neighbor 10.0.1.1 remote-as 65001
+   neighbor 10.0.1.3 remote-as 65002
+   network {{ router_id }}/32
+{% else %}
+interface Ethernet1
+   no switchport
+   ip address 10.0.2.0/31
+   no shutdown
+!
+interface Ethernet2
+   no switchport
+   ip address 10.0.2.2/31
+   no shutdown
+!
+router bgp {{ bgp_asn }}
+   router-id {{ router_id }}
+   neighbor 10.0.2.1 remote-as 65001
+   neighbor 10.0.2.3 remote-as 65002
+   network {{ router_id }}/32
+{% endif %}

@@ -1,0 +1,37 @@
+- name: Leaf configuration
+  hosts: leaves
+  gather_facts: false
+  tasks:
+    - name: VLANs exist
+      arista.eos.eos_vlans:
+        config:
+          - vlan_id: "{{ host_vlan }}"
+            name: "SERVERS-{{ inventory_hostname }}"
+        state: merged
+
+    - name: Host port is access in the VLAN
+      arista.eos.eos_config:
+        src: leaf_l2.j2
+        save_when: changed
+
+    - name: Routed interfaces, SVI, routing and BGP
+      arista.eos.eos_config:
+        src: leaf_l3.j2
+        save_when: changed
+
+    - name: SVI gateway
+      arista.eos.eos_l3_interfaces:
+        config:
+          - name: "Vlan{{ host_vlan }}"
+            ipv4:
+              - address: "{{ svi_ip }}"
+        state: merged
+
+- name: Spine configuration
+  hosts: spines
+  gather_facts: false
+  tasks:
+    - name: Fabric config
+      arista.eos.eos_config:
+        src: spine_l3.j2
+        save_when: changed

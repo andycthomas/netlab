@@ -1,0 +1,30 @@
+all:
+  vars:
+    ansible_user: admin
+    ansible_password: admin
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: arista.eos.eos
+    ansible_become: true
+    ansible_become_method: enable
+  children:
+    spines:
+      vars: {bgp_asn: 65000}
+      hosts:
+        spine1: {ansible_host: clab-leafspine-spine1, router_id: 10.255.0.1}
+        spine2: {ansible_host: clab-leafspine-spine2, router_id: 10.255.0.2}
+    leaves:
+      hosts:
+        leaf1:
+          ansible_host: clab-leafspine-leaf1
+          bgp_asn: 65001
+          router_id: 10.255.0.11
+          host_vlan: 10
+          host_subnet: 172.16.10.0/24
+          svi_ip: 172.16.10.1/24
+        leaf2:
+          ansible_host: clab-leafspine-leaf2
+          bgp_asn: 65002
+          router_id: 10.255.0.12
+          host_vlan: 20
+          host_subnet: 172.16.20.0/24
+          svi_ip: 172.16.20.1/24

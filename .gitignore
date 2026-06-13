@@ -1,0 +1,30 @@
+# Arista cEOS image (large binary file)
+*.tar
+*.tar.gz
+cEOS-lab-*.tar
+
+# Containerlab generated files
+clab-*/
+
+# System files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+
+# Ansible
+*.retry
+
+# IDE
+.vscode/
+.idea/
+*.iml
